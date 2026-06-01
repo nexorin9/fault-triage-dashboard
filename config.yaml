@@ -1,0 +1,67 @@
+# 接口故障值班大屏配置文件
+
+# 规则库配置
+rules:
+  # 规则文件路径
+  rule_file: null  # null表示使用内置规则
+  default_priority: 5
+
+# LLM配置
+llm:
+  # API类型: openai / anthropic / mock
+  api_type: mock
+  # API key环境变量名
+  api_key_env: OPENAI_API_KEY
+  # 默认模型
+  default_model: gpt-4
+  # API基础URL（可选）
+  base_url: null
+  # 是否启用LLM辅助
+  enable_llm: false
+
+# 阈值配置
+thresholds:
+  # 超时阈值（毫秒）
+  timeout_ms: 5000
+  # 低置信度阈值
+  low_confidence: 0.5
+  # 严重程度阈值
+  severity:
+    # 高严重程度：影响操作数 > 此值 或 超时率 > 此值
+    high_operations: 50
+    high_timeout_rate: 0.3
+    # 中严重程度
+    medium_operations: 20
+    medium_timeout_rate: 0.15
+    # 低严重程度
+    low_operations: 5
+    low_timeout_rate: 0.05
+
+# 大屏显示配置
+display:
+  # 刷新间隔（秒）
+  refresh_interval: 5
+  # 默认排序方式: severity / timestamp / affected_operations
+  default_sort_by: severity
+  # 排序顺序: asc / desc
+  default_sort_order: desc
+  # 每页显示条数
+  page_size: 20
+  # 是否显示严重程度颜色
+  show_severity_colors: true
+
+# API配置
+api:
+  # API端口
+  port: 8000
+  # API密钥
+  api_key: null
+  # 请求限流（每分钟）
+  rate_limit_per_minute: 60
+
+# 日志配置
+logging:
+  # 日志级别: DEBUG / INFO / WARNING / ERROR
+  level: INFO
+  # 日志格式
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

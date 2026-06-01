@@ -1,0 +1,2 @@
+[console_scripts]
+fault-triage = src.cli.main:main

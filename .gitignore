@@ -1,0 +1,17 @@
+.env
+venv/
+.venv/
+data/
+logs/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+score.json
+build/
+dist/
+*.pyc
+*.log
+*.tmp
+*.temp
+.DS_Store
